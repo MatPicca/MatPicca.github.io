@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matteo Piccagnoni</title>
+<meta name="claude:search" content="Personal portfolio website of a data and BI analyst in Copenhagen. It opens on an interactive chart of price and CO2 over an average day of Danish electricity, on a cobalt ground, then shows five main projects with their results and a filterable list of course projects.">
+<meta name="description" content="Data and BI analyst in Copenhagen. Projects in energy data, spatial data, simulation and decision support, with code and results.">
+<meta property="og:title" content="Matteo Piccagnoni, data and BI analyst">
+<meta property="og:description" content="Projects in energy data, spatial data, simulation and decision support.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231a2bb8'/%3E%3Crect x='5' y='6' width='6' height='4' fill='%23ff6a4d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1030);--ink:light-dark(#11142b,#eef0ff);--soft:light-dark(#555a78,#b3b9dd);--line:light-dark(#d5d8e8,#2b3268);--blue:light-dark(#1a2bb8,#a9b4ff);--pale:light-dark(#eceeff,#171d4d);--hot:light-dark(#e8452a,#ff7a5f);--field:#1a2bb8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Schibsted Grotesk',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2,h3,p,figure,ul{margin:0}h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:clamp(25px,3vw,36px)}p{max-width:66ch}
+a{color:var(--blue);text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+button{font:inherit;cursor:pointer}small,.note{font-size:14px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--field);color:#fff;padding-block:20px 36px}
+.hero a{color:#fff}nav{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}nav a{padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}
+nav span{flex:1}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 48px;align-items:end;padding:clamp(28px,5vw,64px) 0 clamp(24px,3vw,40px)}
+h1{font-size:clamp(40px,6.4vw,76px);font-weight:700}.top p{font-size:clamp(18px,1.6vw,21px);line-height:1.45}
+.bar{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;padding-bottom:12px}
+.bar strong{font-size:19px;line-height:1.3;max-width:34em}
+.sw{display:flex;border:1px solid #fff}.sw button{background:none;color:#fff;border:0;min-height:44px;padding:0 14px;font-size:15px}.sw button[aria-pressed=true]{background:#fff;color:var(--field);font-weight:700}
+.sws{display:flex;flex-wrap:wrap;gap:8px}.mapbox{grid-column:1/-1;background:var(--field);color:#fff;padding:clamp(16px,2.4vw,30px);margin-top:12px}
+#day{display:block;width:100%;height:clamp(330px,34vw,420px);touch-action:pan-y}#day text{fill:#fff;font-size:14px}#day .b{font-weight:700;font-size:15px}
+#map{display:block;width:100%;height:clamp(200px,24vw,300px);touch-action:pan-y;background:#13209a}
+.ax{display:flex;justify-content:space-between;font-size:13px;padding-top:6px}
+figcaption{font-size:15px;padding-top:12px;display:flex;flex-wrap:wrap;gap:4px 32px;justify-content:space-between}
+figcaption p{max-width:70ch}#read,#rd{font-weight:700;min-height:1.5em;font-variant-numeric:tabular-nums}
+i.k{display:inline-block;width:12px;height:12px;background:#ff6a4d;margin-right:4px}
+@media(max-width:700px){.top{grid-template-columns:minmax(0,1fr)}nav span{flex-basis:100%}nav{gap:0 18px}}
+</style>
+<header class="hero band"><div class="in">
+<nav aria-label="Main"><a href="#work">Projects</a><a href="#more">Course work</a><a href="#about">About</a><span></span><a href="https://github.com/MatPicca">GitHub</a><a href="https://www.linkedin.com/in/matteo-piccagnoni">LinkedIn</a></nav>
+<div class="top"><h1>Matteo Piccagnoni</h1><p>Data and BI analyst in Copenhagen, with an MSc in Business Analytics from DTU. I join messy data, check it, and explain what it says. Here is the work, starting with one year of Danish electricity.</p></div>
+<figure>
+<div class="bar"><strong id="hl" aria-live="polite">On an average summer day, power is cheapest when it is dirtiest</strong><div class="sws"><div class="sw" role="group" aria-label="Season"><button data-k="s" data-v="summer" aria-pressed="true">Summer</button><button data-k="s" data-v="winter" aria-pressed="false">Winter</button></div><div class="sw" role="group" aria-label="Part of Denmark"><button data-k="a" data-v="DK1" aria-pressed="true">West</button><button data-k="a" data-v="DK2" aria-pressed="false">East</button></div></div></div>
+<svg id="day" role="img" aria-label="Average price and CO2 per kWh for each hour of the day"></svg>
+<figcaption><p>Average day in 2024, Danish time. Summer is June to August, winter is January, February and December. Data: Energinet.</p><span id="rd" aria-live="off">Point at the chart to read an hour</span></figcaption>
+</figure>
+</div></header>
+
+<style>
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(32px,5vw,80px);padding:clamp(32px,4.5vw,64px) 0;border-top:1px solid var(--line)}
+.case:first-of-type{margin-top:32px}.case>div>*+*{margin-top:14px}.meta{color:var(--soft);font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:4px 22px;font-weight:500}.links a{padding:8px 0}
+.chart{align-self:center;background:var(--pale);padding:clamp(18px,2.4vw,30px)}.chart b{display:block;font-size:18px;line-height:1.3;margin-bottom:16px}
+.r{margin-bottom:12px}.r div{display:flex;justify-content:space-between;gap:12px;font-size:15px}.r div span:last-child{font-weight:700;white-space:nowrap}
+.r i{display:block;height:18px;background:var(--blue);margin-top:4px;min-width:3px}.r.h i{background:var(--hot)}
+.say{font-size:clamp(20px,2.2vw,27px);line-height:1.3}
+.steps{list-style:none;padding:0;display:grid;gap:12px}.steps li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-top:12px}.steps li:first-child{border:0;padding:0}.steps strong{font-size:17px}
+@media(max-width:760px){.case{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.steps li{grid-template-columns:minmax(0,1fr);gap:0}}
+</style>
+<main>
+<section class="band" id="work"><div class="in">
+<h2>Projects</h2>
+
+<article class="case"><div>
+<h3>Cheap power is rarely clean power</h3>
+<p class="meta">Personal project, November 2026. Python, pandas, matplotlib.</p>
+<p>Many smart chargers chase the lowest price. I joined 17,566 hourly records of price, production and CO2 for both Danish price areas to test whether that also means cleaner electricity.</p>
+<p>It usually does not. The cheapest four-hour window is also the cleanest on only 11% of days. In the east, charging a car in the cheapest hour saves money but no CO2 at all.</p>
+<p class="note">Uses average CO2 intensity, not marginal, and the day-ahead price without tariffs or taxes.</p>
+<p class="links"><a href="https://github.com/MatPicca/Denmark_Clean_vs_Cheap_el">Code and full write-up</a></p>
+</div><figure class="chart"><b>Cost of choosing clean over cheap hours, EUR per tonne of CO2 avoided</b><div data-bars='[["East Denmark (DK2)",1640,"about 1,640",1],["West Denmark (DK1)",540,"about 540",1],["EU carbon price, 2024 average",65,"about 65",0]]'></div></figure><figure class="mapbox">
+<div class="bar"><strong>The cheapest four hours move from winter nights to summer middays</strong><div class="sw" role="group" aria-label="Price area"><button id="dk1" aria-pressed="true">West (DK1)</button><button id="dk2" aria-pressed="false">East (DK2)</button></div></div>
+<canvas id="map" role="img" aria-label="Heatmap of CO2 intensity for every hour of 2024. The cheapest four hours of each day are marked. In winter they fall mostly at night, in summer around midday."></canvas>
+<div class="ax" aria-hidden="true"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span><span>Dec</span></div>
+<figcaption><p>Each column is a day of 2024, midnight at the top. Paler means more CO2 per kWh. <i class="k"></i>marks the cheapest four hours in a row. Data: Energinet.</p><span id="read">Point at the map to read an hour</span></figcaption>
+</figure></article>
+
+<article class="case"><div>
+<h3>What stresses people as they walk through Copenhagen?</h3>
+<p class="meta">MSc thesis at DTU with the EU eMOTIONAL Cities project, August 2025 to February 2026. Python, GeoPandas, deep clustering, regression.</p>
+<p>I built a pipeline that joins wearable sensors, GPS and environmental data for 119 participants and about 2 million GPS points, then links each stretch of a walk to greenery, noise, places, weather and street images.</p>
+<p>Across everyone together, the surroundings explained almost nothing. Fitted person by person, the effects varied widely in both directions and cancelled out. An average would have hidden that.</p>
+<p class="note">Stress is inferred from sensor signals, not observed directly. Raw participant data is private and is not published.</p>
+<p class="links"><a href="https://github.com/MatPicca/eMOTIONAL_walks">Code</a></p>
+</div><figure class="chart"><b>Walks left after each check, so every figure traces back to its source</b><div data-bars='[["Walks rebuilt from GPS",2403,"2,403",0],["Inside Greater Copenhagen",2018,"2,018",0],["With reliable timestamps",1973,"1,973",0],["Matched to sensor data",1586,"1,586",1]]'></div></figure></article>
+
+<article class="case"><div>
+<h3>Where an emergency department gets stuck</h3>
+<p class="meta">Simulation in Operations Management, DTU, June 2024. Team of two. AnyLogic, Python.</p>
+<p>We modelled four weeks in a hospital emergency department, defined 11 KPIs and ran 27 staffing combinations, 89 runs each, to find where patients get stuck.</p>
+<p>Doctors were the bottleneck, at 83% utilisation. Two more on the afternoon shift brought simulated deaths from 6.9 to 1.3 in four weeks. Adding four doctors instead of two only improved that to 0.7.</p>
+<p class="note">A course case with simulated patients. The report is available on request.</p>
+</div><figure class="chart"><b>Simulated deaths in four weeks</b><div data-bars='[["Current staffing, 13 doctors",6.9,"6.9",0],["Two more in the afternoon",1.29,"1.3",1],["Two more in the afternoon, two at night",0.65,"0.7",0]]'></div></figure></article>
+
+<article class="case"><div>
+<h3>VibeCheck explains code as you look at it</h3>
+<p class="meta">Hackathon team project, November 2026. VS Code extension, large language models.</p>
+<p>An extension that turns source code into a colour-coded diagram with plain-language explanations. It reads Python, JavaScript, TypeScript, C, C++ and Java, and it works with the language model you choose.</p>
+<p>We built on the existing Live UML extension and added the AI explanations. If no model is connected, it falls back to a standard flowchart.</p>
+<p class="links"><a href="https://github.com/stefole/liveUMLLM">Code and install file</a></p>
+</div><figure class="chart"><ul class="steps"><li><strong>Open a file</strong><span>The diagram builds itself in the sidebar.</span></li><li><strong>Hover a node</strong><span>See the source line and what it does.</span></li><li><strong>Click a node</strong><span>Get the code snippet and jump to the line.</span></li></ul></figure></article>
+
+<article class="case"><div>
+<h3>pause. puts second-hand Copenhagen on one map</h3>
+<p class="meta">Co-founder, September 2024 to September 2025. CBS Center for Student Entrepreneurship.</p>
+<p>Flea markets, vintage pop-ups and racks on the pavement are hard to find because each one is announced somewhere else. pause. gathered them in one feed and one map.</p>
+<p>We talked to users and shops before deciding what to build and how to price it, then made a working prototype. The project closed when the founders moved to different countries.</p>
+<p class="links"><a href="https://github.com/Gabriellanaro/pause-take-a-break-from-fast-fashion">Prototype code</a></p>
+</div><figure class="chart"><ul class="steps"><li><strong>75+ users</strong><span>interviewed about how they find second-hand events</span></li><li><strong>10+ shops</strong><span>interviewed about reach and pricing</span></li><li><strong>One prototype</strong><span>with a feed, a map and event pages</span></li></ul></figure></article>
+</div></section>
+
+<style>
+.alt{background:var(--pale)}.f{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 12px}.f button{min-height:44px;padding:0 16px;border:1px solid var(--blue);background:none;color:var(--blue)}.f button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 11em;gap:6px 32px;padding:22px 0;border-top:1px solid var(--line)}.row[hidden]{display:none}.row h3{font-size:20px;line-height:1.25;letter-spacing:-.01em}.row div p+p{margin-top:4px}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="more"><div class="in">
+<h2>Course work from DTU</h2>
+<div class="f" role="group" aria-label="Filter by type"><button data-f="all" aria-pressed="true">All</button><button data-f="ml" aria-pressed="false">Machine learning</button><button data-f="dec" aria-pressed="false">Decisions and optimisation</button><button data-f="viz" aria-pressed="false">Data stories</button><button data-f="org" aria-pressed="false">Organisation and change</button></div>
+
+<article class="row" data-t="dec"><h3>Which European rail and road links deserve funding?</h3><div><p>Appraisal of Trans-European Network scenarios with cost-benefit, risk and multi-criteria analysis. The strongest scenario returned EUR 1.54 for every euro spent, but the ranking changed with whose priorities were weighted.</p><p class="note">Team of five. Excel, risk simulation. December 2024.</p></div><small>Report on request</small></article>
+
+<article class="row" data-t="dec"><h3>What makes people choose the bike, the car or the train?</h3><div><p>We modelled how travel time and income shape the choice of transport, using 70,268 trips by 46,185 people in the Danish National Travel Survey, then used the model to forecast changes.</p><p class="note">Team of four. Discrete choice models. Spring 2025.</p></div><small>Slides on request</small></article>
+
+<article class="row" data-t="dec"><h3>Ordering coffee when tomorrow's price is unknown</h3><div><p>Three warehouses decide each day how much to buy, store and swap. We wrote the problem as stochastic and robust optimisation models.</p><p class="note">Team of four. Julia. Spring 2024.</p></div><small>Report on request</small></article>
+
+<article class="row" data-t="dec"><h3>Routing containers through a crowded network</h3><div><p>We looked for the cheapest routes, the bottlenecks and the best way to move empty containers. Adding routes one at a time reached the best plan after looking at 7 of the 10 possible ones.</p><p class="note">Team of three. Python, CPLEX. Autumn 2023.</p></div><small>Report on request</small></article>
+
+<article class="row" data-t="ml"><h3>Finding families of medicines from their descriptions</h3><div><p>We linked medicines with similar uses and let the groups emerge from the network. The communities were clearly separated, with a modularity of 0.83.</p><p class="note">Team of five. Python, MinHash, Louvain, TF-IDF. Autumn 2024.</p></div><a href="https://github.com/MatPicca/computationaltoolsDS">Code</a></article>
+
+<article class="row" data-t="ml"><h3>Predicting life expectancy with and without causes</h3><div><p>A neural network and a causal model each explained about 88% of the variation in unseen data. Combining the two raised that to 93%.</p><p class="note">Course project. Python, TensorFlow, scikit-learn. Spring 2024.</p></div><small>Notebook on request</small></article>
+
+<article class="row" data-t="ml"><h3>A spam filter that says how sure it is</h3><div><p>Topic modelling feeds a Bayesian classifier, so each text message gets a probability and an uncertainty. We compared two ways of fitting it on 5,572 messages. Topics alone proved too weak to separate spam reliably.</p><p class="note">Team of three. Python, Pyro. Spring 2025.</p></div><a href="https://github.com/Gabriellanaro/SpamClassification">Code</a></article>
+
+<article class="row" data-t="viz"><h3>Is Denmark as green as people say?</h3><div><p>An interactive story on Denmark's energy transition, set against Europe and the world. I wrote the notebook explanations and the analysis text.</p><p class="note">Team of three. Python, Flourish, Next.js. Spring 2024.</p></div><a href="https://github.com/MrOakT/green-shift-denmark-energy-path">Code</a></article>
+
+<article class="row" data-t="org"><h3>Bringing AI into a consultancy without losing the human part</h3><div><p>A case study of a Nordic technology consultancy rolling out AI to its staff. The culture was ready for it, but the message leaned on speed. We proposed clear guidelines for each department, a formal role for AI champions and time to question what the tools produce.</p><p class="note">Team of six. Change management. Spring 2025.</p></div><small>Company case, report not shared</small></article>
+
+<article class="row" data-t="org"><h3>Rambøll: how an internal IT project is run</h3><div><p>A course case on project management at Rambøll. We interviewed a project manager and studied the project through its purpose, people, complexity and uncertainty, then wrote practical recommendations.</p><p class="note">Team of seven. Stakeholder analysis, risk management. January 2025.</p></div><small>Company case, report not shared</small></article>
+
+<article class="row" data-t="org"><h3>Novo Nordisk: preparing people and data for a new planning system</h3><div><p>A course case on supply chain planning at Novo Nordisk. We looked at what a new system asks of people, data and technology. I worked on the data and technology part.</p><p class="note">Team of six. Stakeholder analysis, CRISP-DM. Spring 2024.</p></div><small>Company case, report not shared</small></article>
+</div></section>
+
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px clamp(32px,5vw,80px)}.ab p+p{margin-top:14px}.ab h2{margin-bottom:22px}
+dl{margin:0}dt{font-weight:700;border-top:1px solid var(--line);padding-top:14px}dd{margin:2px 0 14px}
+footer{background:var(--field);color:#fff}footer a{color:#fff}footer h2{margin-bottom:18px}.mail{font-size:clamp(20px,3vw,32px);font-weight:700;overflow-wrap:anywhere}footer .links{margin-top:18px}
+@media(max-width:760px){.ab{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="about"><div class="in ab"><div>
+<h2>About me</h2>
+<p>I come from Sondrio, a small town in the Italian Alps, and moved to Copenhagen in 2023 for my master's. It is home now, and I am working on my Danish.</p>
+<p>Before DTU I studied industrial engineering at Politecnico di Milano, so I tend to look at the process behind the numbers as well as the numbers.</p>
+<p>I also work part-time at GORILLA, a restaurant in Copenhagen, where I went from food runner to head waiter and bartender. My 40 colleagues voted me Person of the Year 2025. In my free time I make up new cocktails and go hiking.</p>
+</div><dl>
+<dt>Data and BI</dt><dd>SQL, Power BI, Microsoft Fabric, Excel</dd>
+<dt>Programming</dt><dd>Python (pandas, NumPy, scikit-learn), R, Julia, Git</dd>
+<dt>Education</dt><dd>MSc Business Analytics, DTU, 2026<br>BSc Industrial Engineering, Politecnico di Milano, 2023</dd>
+<dt>Certification</dt><dd>ISO 21500 / 21502 Project, Programme and Portfolio Management, 2025</dd>
+<dt>Languages</dt><dd>Italian (native), English (C1), Danish (A2/B1, in progress)</dd>
+</dl></div></section>
+</main>
+<footer class="band"><div class="in"><h2>Get in touch</h2><a class="mail" href="mailto:matpik99@gmail.com">matpik99@gmail.com</a><p class="links"><a href="https://www.linkedin.com/in/matteo-piccagnoni">LinkedIn</a><a href="https://github.com/MatPicca">GitHub</a></p></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$$('[data-bars]').forEach(b=>{const d=JSON.parse(b.dataset.bars),m=Math.max(...d.map(x=>x[1]));
+b.innerHTML=d.map(([l,v,t,h])=>`<div class="r${h?' h':''}"><div><span>${l}</span><span>${t}</span></div><i style="width:${v/m*100}%"></i></div>`).join('')});
+$$('.f button').forEach(b=>b.onclick=()=>{$$('.f button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.row').forEach(r=>r.hidden=b.dataset.f!=='all'&&r.dataset.t!==b.dataset.f)});
+const prof={"DK1-summer":{"p":[79.2,71.5,66.7,63.6,62.6,66.7,81.7,86.7,78.6,59.9,43.4,32.4,24.9,19.6,18.0,23.0,34.3,57.4,80.9,110.2,133.2,115.1,97.4,83.4],"c":[97.6,100.7,101.3,103.8,105.4,110.9,120.7,116.2,104.1,99.2,101.5,111.1,118.3,130.2,133.8,120.5,105.4,93.1,99.1,106.6,108.2,106.6,101.5,92.8]},"DK1-winter":{"p":[59.6,56.3,54.6,51.7,51.5,54.5,63.3,81.3,91.8,89.5,83.2,79.2,75.6,74.9,79.9,87.7,95.9,105.0,100.4,91.4,79.7,72.3,68.6,62.8],"c":[98.1,102.8,105.0,108.1,110.0,105.2,106.3,108.0,110.6,109.7,109.0,108.7,108.2,110.8,111.1,112.0,117.5,117.7,113.6,111.6,106.4,102.9,97.2,95.6]},"DK2-summer":{"p":[79.0,70.8,66.4,63.4,62.5,67.8,85.0,89.9,81.2,61.7,44.8,34.5,25.9,20.1,18.8,24.9,37.2,57.9,81.4,112.7,137.7,116.8,96.8,81.0],"c":[78.2,77.9,78.5,80.9,80.9,81.4,83.2,84.1,81.3,79.6,87.1,96.1,100.9,105.4,109.0,103.8,90.4,78.4,78.1,82.1,86.3,84.7,81.9,78.1]},"DK2-winter":{"p":[57.1,54.1,52.2,50.3,50.1,52.1,62.1,82.8,95.7,92.9,86.4,81.4,77.3,76.8,80.5,89.5,99.5,111.0,103.3,91.2,78.2,69.8,64.5,57.8],"c":[61.0,65.4,66.5,67.6,68.1,65.3,64.0,65.9,65.7,66.1,63.0,61.7,63.2,64.1,65.8,66.5,68.3,69.4,66.5,66.0,63.4,62.1,58.3,59.2]}},st={s:'summer',a:'DK1'},sv=$('#day');let at=null;
+const day=()=>{const d=prof[st.a+'-'+st.s],W=sv.clientWidth,H=sv.clientHeight,L=2,R=2,gap=64,top=30,ph=(H-top-gap-26)/2,x=h=>L+14+h*(W-L-R-28)/23,lo=d.p.indexOf(Math.min(...d.p)),hi=at??lo;
+sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+const panel=(v,max,y0,name,unit,col)=>{const y=q=>y0+ph-q/max*ph,pts=v.map((q,h)=>`${x(h).toFixed(1)},${y(q).toFixed(1)}`).join(' '),a=x(hi)>W-90?'end':x(hi)<90?'start':'middle',tw=unit==='g'?30:62,l=a==='start'?0:a==='end'?-2*tw:-tw,above=Math.min(...v.map((q,h)=>{const dx=x(h)-x(hi);return dx>=l-8&&dx<=l+2*tw+8?y(q):1e4}))-14;
+return `<text class="b" x="${L}" y="${y0-12}">${name}</text><line x1="${L}" x2="${W-R}" y1="${y0+ph}" y2="${y0+ph}" stroke="#fff" stroke-opacity=".45"/><polygon points="${x(0)},${y0+ph} ${pts} ${x(23)},${y0+ph}" fill="${col}" fill-opacity=".16"/><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round"/><circle cx="${x(hi)}" cy="${y(v[hi])}" r="6" fill="${col}" stroke="#1a2bb8" stroke-width="2"/><text class="b" text-anchor="${a}" x="${x(hi)}" y="${above}">${Math.round(v[hi])} ${unit}</text>`},y2=top+ph+gap;
+sv.innerHTML=`<rect x="${x(hi)-11}" y="${top-4}" width="22" height="${H-top-20}" fill="#fff" fill-opacity=".14"/>`+panel(d.p,150,top,'Price','EUR/MWh','#ff8a70')+panel(d.c,150,y2,'CO2 per kWh','g','#fff')+[0,6,12,18,23].map(h=>`<text x="${x(h)}" y="${H-4}" text-anchor="${h?h>22?'end':'middle':'start'}">${String(h).padStart(2,'0')}:00</text>`).join('');
+$('#hl').textContent=st.s==='summer'?'On an average summer day, power is cheapest when it is dirtiest':'On an average winter day, power is cheapest at night and CO2 changes little';
+$('#rd').textContent=(at==null?'Cheapest hour: ':'')+`${String(hi).padStart(2,'0')}:00, ${Math.round(d.p[hi])} EUR/MWh, ${Math.round(d.c[hi])} g CO2`};
+const rd=new ResizeObserver(day);rd.observe(sv);
+const pick=e=>{const b=sv.getBoundingClientRect();at=Math.max(0,Math.min(23,Math.round((e.clientX-b.left-16)/(b.width-32)*23)));day()};
+sv.onpointermove=pick;sv.onpointerdown=pick;sv.onpointerleave=e=>{if(e.pointerType==='mouse'){at=null;day()}};
+$$('[data-k]').forEach(b=>b.onclick=()=>{st[b.dataset.k]=b.dataset.v;$$(`[data-k=${b.dataset.k}]`).forEach(x=>x.setAttribute('aria-pressed',x===b));at=null;day()});
+const cv=$('#map'),cx=cv.getContext('2d');let data,area='DK1';
+const draw=()=>{if(!data)return;const d=data[area],r=devicePixelRatio||1,W=cv.width=cv.clientWidth*r,H=cv.height=cv.clientHeight*r,w=W/366,h=H/24,top=area==='DK1'?260:170;
+for(let i=0;i<366;i++)for(let j=0;j<24;j++){const v=d.co2[i*24+j];if(v==null)continue;const t=Math.min(1,v/top)**.9;
+cx.fillStyle=`rgb(${18+t*225|0},${30+t*212|0},${140+t*115|0})`;cx.fillRect(Math.floor(i*w),Math.floor(j*h),Math.ceil(w)+1,Math.ceil(h)+1)}
+cx.fillStyle='#ff6a4d';d.cheap.forEach((s,i)=>{for(let k=0;k<4;k++){const q=s+k,x=i+(q>23);if(x<366)cx.fillRect(x*w,(q%24)*h,Math.max(1,w*.72),h+.5)}})};
+const ro=new ResizeObserver(draw);ro.observe(cv);
+const show=e=>{if(!data)return;const b=cv.getBoundingClientRect(),i=Math.max(0,Math.min(365,(e.clientX-b.left)/b.width*366|0)),j=Math.max(0,Math.min(23,(e.clientY-b.top)/b.height*24|0)),d=data[area],c=d.co2[i*24+j],p=d.price[i*24+j];
+$('#read').textContent=new Date(2024,0,1+i).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+`, ${String(j).padStart(2,'0')}:00: `+(c==null?'no data':`${c} g/kWh, ${p} EUR/MWh`)};
+cv.onpointermove=show;cv.onpointerdown=show;
+for(const a of['dk1','dk2'])$('#'+a).onclick=()=>{area=a.toUpperCase();$('#dk1').setAttribute('aria-pressed',a==='dk1');$('#dk2').setAttribute('aria-pressed',a==='dk2');draw()};
+fetch('energy.json').then(r=>r.json()).then(j=>{data=j;draw()}).catch(()=>{$('#read').textContent='The map data could not be loaded'});
+}
+</script>
+</body>
+</html>
