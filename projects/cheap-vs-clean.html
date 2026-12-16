@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cheap power is rarely clean power | Matteo Piccagnoni</title>
+<meta name="description" content="Does chasing cheap electricity in Denmark also mean using clean electricity? A year of hourly data says mostly not.">
+<meta property="og:title" content="Cheap power is rarely clean power"><meta property="og:description" content="Does chasing cheap electricity in Denmark also mean using clean electricity? A year of hourly data says mostly not.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231a2bb8'/%3E%3Crect x='5' y='6' width='6' height='4' fill='%23ff6a4d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top band"><div class="in">
+<nav aria-label="Main"><a href="../index.html#work">Matteo Piccagnoni, all projects</a><a href="https://github.com/MatPicca">GitHub</a></nav>
+<div class="head"><div><h1>Cheap power is rarely clean power</h1><p class="meta">Personal project, November 2026. Python, pandas, matplotlib</p><p class="lead">Many chargers and heat pumps wait for the lowest price. I used a full year of Danish data to test whether that also cuts CO2, and what it costs to go for clean hours instead.</p><p class="links"><a href="https://github.com/MatPicca/Denmark_Clean_vs_Cheap_el">Code and full write-up</a></p></div><figure class="chart" style="color:var(--ink)"><b>Cost of choosing clean over cheap hours, EUR per tonne of CO2 avoided</b><div data-bars='[["East Denmark (DK2)", 1640, "about 1,640", 1], ["West Denmark (DK1)", 540, "about 540", 1], ["EU carbon price, 2024 average", 65, "about 65", 0]]'></div></figure></div>
+</div></header>
+<main>
+<section class="band alt"><dl class="facts in"><div><dt>17,566</dt><dd>hourly records, all of 2024</dd></div><div><dt>11%</dt><dd>of days when the cheapest window is also the cleanest</dd></div><div><dt>8 to 25 times</dt><dd>the EU carbon price, to go clean instead of cheap</dd></div></dl></section>
+<style>.mapbox{background:var(--field);color:#fff;padding:clamp(16px,2.4vw,30px)}.mapbox figcaption{color:#fff;max-width:none;display:flex;flex-wrap:wrap;gap:4px 32px;justify-content:space-between}.bar{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;padding-bottom:12px}.bar strong{font-size:19px;line-height:1.3}.mapbox .sw{border-color:#fff;margin:0}.mapbox .sw button{color:#fff}.mapbox .sw button[aria-pressed=true]{background:#fff;color:var(--field)}#map{display:block;width:100%;height:clamp(230px,32vw,400px);background:#13209a;touch-action:pan-y}.ax{display:flex;justify-content:space-between;font-size:13px;padding-top:6px}i.k{display:inline-block;width:12px;height:12px;background:#ff6a4d;margin-right:4px}#read{font-weight:700;font-variant-numeric:tabular-nums}</style>
+<section class="band"><div class="in wide"><h2>The cheap hours move with the seasons</h2><p>In winter, power is cheapest at night. From spring to autumn, solar pushes the price down at midday. I compared the cheapest four hours in a row with the cleanest four, for every day of the year.</p><figure class="mapbox">
+<div class="bar"><strong>The cheapest four hours move from winter nights to summer middays</strong><div class="sw" role="group" aria-label="Price area"><button id="dk1" aria-pressed="true">West (DK1)</button><button id="dk2" aria-pressed="false">East (DK2)</button></div></div>
+<canvas id="map" role="img" aria-label="Heatmap of CO2 intensity for every hour of 2024. The cheapest four hours of each day are marked. In winter they fall mostly at night, in summer around midday."></canvas>
+<div class="ax" aria-hidden="true"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span><span>Dec</span></div>
+<figcaption><p>Each column is a day of 2024, midnight at the top. Paler means more CO2 per kWh. <i class="k"></i>marks the cheapest four hours in a row. Data: Energinet.</p><span id="read">Point at the map to read an hour</span></figcaption>
+</figure></div></section>
+<section class="band alt"><div class="in"><div class="sec"><div><h2>Summer is when the two pull apart</h2><p>In July, charging in the cheapest window instead of the cleanest means about 60 g more CO2 per kWh in the west.</p><p>The likely reason is trade. At summer midday, cheap solar from Germany and the Netherlands replaces Nordic hydro in Danish imports, and those countries have a dirtier mix.</p></div><figure><div class="card"><img src="../img/extra-co2.webp" alt="Line chart of median extra CO2 by month. West Denmark peaks near 60 grams in June and July, East Denmark near 38 in July."></div><figcaption>Median extra CO2 of the cheapest window, by month. Chart from the project.</figcaption></figure></div></div></section>
+<section class="band"><div class="in"><div class="sec"><div><h2>What it means for an electric car</h2><p>I simulated a car that needs 10 kWh a night, plugged in from 18:00 to 07:00, and let it charge in one hour each night.</p><p>Waiting for the cheapest hour cuts the bill by almost half. In the west it also trims CO2 a little. In the east it changes nothing for the climate.</p></div><figure class="chart"><div class="sw" id="ev" role="group" aria-label="Part of Denmark"><button data-v="DK1" aria-pressed="true">West</button><button data-v="DK2" aria-pressed="false">East</button></div><b>Electricity cost, EUR a year</b><div id="c1"></div><b style="margin-top:22px">CO2, kg a year</b><div id="c2"></div></figure></div>
+<div class="sec"><div><h2>Limits of the answer</h2></div><div><p>The CO2 figures are the average mix of each hour, not the change caused by using more power in it. A marginal view could give a different answer.</p><p>Prices are day-ahead only, without grid tariffs, taxes or VAT. I have not verified how Energinet assigns CO2 to imports, so the trade explanation is likely, not proven. The data covers one year.</p></div></div></div></section>
+</main>
+<footer class="next band"><div class="in"><span>Next project</span><a class="big" href="emergency-department.html">Where an emergency department gets stuck</a><p class="links"><a href="../index.html#work">All projects</a><a href="mailto:matpik99@gmail.com">matpik99@gmail.com</a><a href="https://www.linkedin.com/in/matteo-piccagnoni">LinkedIn</a></p></div></footer>
+<script src="site.js"></script><script>{const cv=document.getElementById('map'),cx=cv.getContext('2d');let data,area='DK1';const draw=()=>{if(!data)return;const d=data[area],r=devicePixelRatio||1,W=cv.width=cv.clientWidth*r,H=cv.height=cv.clientHeight*r,w=W/366,h=H/24,top=area==='DK1'?260:170;
+for(let i=0;i<366;i++)for(let j=0;j<24;j++){const v=d.co2[i*24+j];if(v==null)continue;const t=Math.min(1,v/top)**.9;
+cx.fillStyle=`rgb(${18+t*225|0},${30+t*212|0},${140+t*115|0})`;cx.fillRect(Math.floor(i*w),Math.floor(j*h),Math.ceil(w)+1,Math.ceil(h)+1)}
+cx.fillStyle='#ff6a4d';d.cheap.forEach((s,i)=>{for(let k=0;k<4;k++){const q=s+k,x=i+(q>23);if(x<366)cx.fillRect(x*w,(q%24)*h,Math.max(1,w*.72),h+.5)}})};
+const ro=new ResizeObserver(draw);ro.observe(cv);
+const show=e=>{if(!data)return;const b=cv.getBoundingClientRect(),i=Math.max(0,Math.min(365,(e.clientX-b.left)/b.width*366|0)),j=Math.max(0,Math.min(23,(e.clientY-b.top)/b.height*24|0)),d=data[area],c=d.co2[i*24+j],p=d.price[i*24+j];
+document.querySelector('#read').textContent=new Date(2024,0,1+i).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+`, ${String(j).padStart(2,'0')}:00: `+(c==null?'no data':`${c} g/kWh, ${p} EUR/MWh`)};
+cv.onpointermove=show;cv.onpointerdown=show;
+for(const a of['dk1','dk2'])document.querySelector('#'+a).onclick=()=>{area=a.toUpperCase();document.querySelector('#dk1').setAttribute('aria-pressed',a==='dk1');document.querySelector('#dk2').setAttribute('aria-pressed',a==='dk2');draw()};
+fetch('../energy.json').then(r=>r.json()).then(j=>{data=j;draw()}).catch(()=>{document.querySelector('#read').textContent='The map data could not be loaded'});const ev={"DK1": [[357, "357"], [192, "192"], [255, "255"], [378, "378"], [352, "352"], [236, "236"]], "DK2": [[362, "362"], [184, "184"], [270, "270"], [259, "259"], [259, "259"], [207, "207"]]},N=["When plugged in", "Cheapest hour", "Cleanest hour"],show2=a=>[0,1].forEach(q=>{const b=document.getElementById('c'+(q+1));b.dataset.max=400;b.dataset.bars=JSON.stringify(N.map((n,i)=>[n,ev[a][q*3+i][0],ev[a][q*3+i][1],i===1]));drawBars(b)});show2('DK1');pick('#ev',show2);}</script>
+</body>
+</html>

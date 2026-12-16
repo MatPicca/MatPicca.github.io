@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Matteo Piccagnoni</title>
-<meta name="claude:search" content="Personal portfolio website of a data and BI analyst in Copenhagen. It opens on an interactive chart of price and CO2 over an average day of Danish electricity, on a cobalt ground, then shows five main projects with their results and a filterable list of course projects.">
+<meta name="claude:search" content="Personal portfolio website of a data and BI analyst in Copenhagen. It opens on an interactive chart of price and CO2 over an average day of Danish electricity, on a cobalt ground, then shows five main projects, each with its own page of pictures and charts, and a filterable list of course projects.">
 <meta name="description" content="Data and BI analyst in Copenhagen. Projects in energy data, spatial data, simulation and decision support, with code and results.">
 <meta property="og:title" content="Matteo Piccagnoni, data and BI analyst">
 <meta property="og:description" content="Projects in energy data, spatial data, simulation and decision support.">
@@ -61,6 +61,9 @@ i.k{display:inline-block;width:12px;height:12px;background:#ff6a4d;margin-right:
 .chart{align-self:center;background:var(--pale);padding:clamp(18px,2.4vw,30px)}.chart b{display:block;font-size:18px;line-height:1.3;margin-bottom:16px}
 .r{margin-bottom:12px}.r div{display:flex;justify-content:space-between;gap:12px;font-size:15px}.r div span:last-child{font-weight:700;white-space:nowrap}
 .r i{display:block;height:18px;background:var(--blue);margin-top:4px;min-width:3px}.r.h i{background:var(--hot)}
+h3 a.go{color:inherit;text-decoration:none}h3 a.go:hover{text-decoration:underline}.more{background:var(--blue);color:var(--bg);text-decoration:none;padding:10px 18px!important;margin-right:4px}.more:hover{background:var(--hot)}.links{align-items:center}.pic{align-self:center}.pic figcaption{font-size:14px;color:var(--soft)}img{display:block;max-width:100%;height:auto}
+.cmp{position:relative;overflow:hidden;touch-action:pan-y}.cmp img{width:100%}.cmp .b{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%))}.cmp::after{content:"";position:absolute;inset:0 auto 0 var(--x,50%);width:3px;background:#fff;margin-left:-1px}.cmp input{position:absolute;inset:0;height:100%;opacity:0;cursor:ew-resize}.cmp:has(input:focus-visible){outline:3px solid var(--hot)}
+.cmp u{position:absolute;bottom:10px;background:#11142b;color:#fff;font-size:14px;padding:3px 9px;text-decoration:none;pointer-events:none}.cmp u:nth-of-type(1){left:10px}.cmp u:nth-of-type(2){right:10px}
 .say{font-size:clamp(20px,2.2vw,27px);line-height:1.3}
 .steps{list-style:none;padding:0;display:grid;gap:12px}.steps li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-top:12px}.steps li:first-child{border:0;padding:0}.steps strong{font-size:17px}
 @media(max-width:760px){.case{grid-template-columns:minmax(0,1fr)}}
@@ -71,50 +74,46 @@ i.k{display:inline-block;width:12px;height:12px;background:#ff6a4d;margin-right:
 <h2>Projects</h2>
 
 <article class="case"><div>
-<h3>Cheap power is rarely clean power</h3>
-<p class="meta">Personal project, November 2026. Python, pandas, matplotlib.</p>
-<p>Many smart chargers chase the lowest price. I joined 17,566 hourly records of price, production and CO2 for both Danish price areas to test whether that also means cleaner electricity.</p>
-<p>It usually does not. The cheapest four-hour window is also the cleanest on only 11% of days. In the east, charging a car in the cheapest hour saves money but no CO2 at all.</p>
-<p class="note">Uses average CO2 intensity, not marginal, and the day-ahead price without tariffs or taxes.</p>
-<p class="links"><a href="https://github.com/MatPicca/Denmark_Clean_vs_Cheap_el">Code and full write-up</a></p>
-</div><figure class="chart"><b>Cost of choosing clean over cheap hours, EUR per tonne of CO2 avoided</b><div data-bars='[["East Denmark (DK2)",1640,"about 1,640",1],["West Denmark (DK1)",540,"about 540",1],["EU carbon price, 2024 average",65,"about 65",0]]'></div></figure><figure class="mapbox">
-<div class="bar"><strong>The cheapest four hours move from winter nights to summer middays</strong><div class="sw" role="group" aria-label="Price area"><button id="dk1" aria-pressed="true">West (DK1)</button><button id="dk2" aria-pressed="false">East (DK2)</button></div></div>
-<canvas id="map" role="img" aria-label="Heatmap of CO2 intensity for every hour of 2024. The cheapest four hours of each day are marked. In winter they fall mostly at night, in summer around midday."></canvas>
-<div class="ax" aria-hidden="true"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span><span>Dec</span></div>
-<figcaption><p>Each column is a day of 2024, midnight at the top. Paler means more CO2 per kWh. <i class="k"></i>marks the cheapest four hours in a row. Data: Energinet.</p><span id="read">Point at the map to read an hour</span></figcaption>
-</figure></article>
-
-<article class="case"><div>
-<h3>What stresses people as they walk through Copenhagen?</h3>
+<h3><a class="go" href="projects/pedestrian-stress.html">What stresses people as they walk through Copenhagen?</a></h3>
 <p class="meta">MSc thesis at DTU with the EU eMOTIONAL Cities project, August 2025 to February 2026. Python, GeoPandas, deep clustering, regression.</p>
 <p>I built a pipeline that joins wearable sensors, GPS and environmental data for 119 participants and about 2 million GPS points, then links each stretch of a walk to greenery, noise, places, weather and street images.</p>
 <p>Across everyone together, the surroundings explained almost nothing. Fitted person by person, the effects varied widely in both directions and cancelled out. An average would have hidden that.</p>
 <p class="note">Stress is inferred from sensor signals, not observed directly. Raw participant data is private and is not published.</p>
-<p class="links"><a href="https://github.com/MatPicca/eMOTIONAL_walks">Code</a></p>
-</div><figure class="chart"><b>Walks left after each check, so every figure traces back to its source</b><div data-bars='[["Walks rebuilt from GPS",2403,"2,403",0],["Inside Greater Copenhagen",2018,"2,018",0],["With reliable timestamps",1973,"1,973",0],["Matched to sensor data",1586,"1,586",1]]'></div></figure></article>
+<p class="links"><a class="more" href="projects/pedestrian-stress.html" aria-label="See the project: What stresses people as they walk through Copenhagen?">See the project</a><a href="https://github.com/MatPicca/eMOTIONAL_walks">Code</a></p>
+</div><figure class="pic"><div class="cmp"><img src="img/street-photo.webp" width="1056" height="795" alt="A sunny street near Copenhagen with a road, trees and houses"><img class="b" src="img/street-labels.webp" width="1056" height="795" alt="The same street with every object coloured by type"><u>Photo</u><u>What the model sees</u><input type="range" min="0" max="100" value="50" aria-label="Compare the photo with the model output"></div><figcaption>Drag across the street to see it as the image model does. Photo: Mapillary contributors, CC BY-SA 4.0.</figcaption></figure></article>
 
 <article class="case"><div>
-<h3>Where an emergency department gets stuck</h3>
+<h3><a class="go" href="projects/cheap-vs-clean.html">Cheap power is rarely clean power</a></h3>
+<p class="meta">Personal project, November 2026. Python, pandas, matplotlib.</p>
+<p>Many smart chargers chase the lowest price. I joined 17,566 hourly records of price, production and CO2 for both Danish price areas to test whether that also means cleaner electricity.</p>
+<p>It usually does not. The cheapest four-hour window is also the cleanest on only 11% of days. In the east, charging a car in the cheapest hour saves money but no CO2 at all.</p>
+<p class="note">Uses average CO2 intensity, not marginal, and the day-ahead price without tariffs or taxes.</p>
+<p class="links"><a class="more" href="projects/cheap-vs-clean.html" aria-label="See the project: Cheap power is rarely clean power">See the project</a><a href="https://github.com/MatPicca/Denmark_Clean_vs_Cheap_el">Code and full write-up</a></p>
+</div><figure class="chart"><b>Cost of choosing clean over cheap hours, EUR per tonne of CO2 avoided</b><div data-bars='[["East Denmark (DK2)",1640,"about 1,640",1],["West Denmark (DK1)",540,"about 540",1],["EU carbon price, 2024 average",65,"about 65",0]]'></div></figure></article>
+
+<article class="case"><div>
+<h3><a class="go" href="projects/emergency-department.html">Where an emergency department gets stuck</a></h3>
 <p class="meta">Simulation in Operations Management, DTU, June 2024. Team of two. AnyLogic, Python.</p>
 <p>We modelled four weeks in a hospital emergency department, defined 11 KPIs and ran 27 staffing combinations, 89 runs each, to find where patients get stuck.</p>
 <p>Doctors were the bottleneck, at 83% utilisation. Two more on the afternoon shift brought simulated deaths from 6.9 to 1.3 in four weeks. Adding four doctors instead of two only improved that to 0.7.</p>
 <p class="note">A course case with simulated patients. The report is available on request.</p>
+<p class="links"><a class="more" href="projects/emergency-department.html" aria-label="See the project: Where an emergency department gets stuck">See the project</a></p>
 </div><figure class="chart"><b>Simulated deaths in four weeks</b><div data-bars='[["Current staffing, 13 doctors",6.9,"6.9",0],["Two more in the afternoon",1.29,"1.3",1],["Two more in the afternoon, two at night",0.65,"0.7",0]]'></div></figure></article>
 
 <article class="case"><div>
-<h3>VibeCheck explains code as you look at it</h3>
-<p class="meta">Hackathon team project, November 2026. VS Code extension, large language models.</p>
+<h3><a class="go" href="projects/vibecheck.html">VibeCheck explains code as you look at it</a></h3>
+<p class="meta">Hackathon team project, November 2026. VS Code extension, large language models. I gave the pitch.</p>
 <p>An extension that turns source code into a colour-coded diagram with plain-language explanations. It reads Python, JavaScript, TypeScript, C, C++ and Java, and it works with the language model you choose.</p>
 <p>We built on the existing Live UML extension and added the AI explanations. If no model is connected, it falls back to a standard flowchart.</p>
-<p class="links"><a href="https://github.com/stefole/liveUMLLM">Code and install file</a></p>
+<p class="links"><a class="more" href="projects/vibecheck.html" aria-label="See the project: VibeCheck explains code as you look at it">See the project</a><a href="https://github.com/stefole/liveUMLLM">Code and install file</a></p>
 </div><figure class="chart"><ul class="steps"><li><strong>Open a file</strong><span>The diagram builds itself in the sidebar.</span></li><li><strong>Hover a node</strong><span>See the source line and what it does.</span></li><li><strong>Click a node</strong><span>Get the code snippet and jump to the line.</span></li></ul></figure></article>
 
 <article class="case"><div>
-<h3>pause. puts second-hand Copenhagen on one map</h3>
+<h3><a class="go" href="projects/pause.html">pause. puts second-hand Copenhagen on one map</a></h3>
 <p class="meta">Co-founder, September 2024 to September 2025. CBS Center for Student Entrepreneurship.</p>
 <p>Flea markets, vintage pop-ups and racks on the pavement are hard to find because each one is announced somewhere else. pause. gathered them in one feed and one map.</p>
 <p>We talked to users and shops before deciding what to build and how to price it, then made a working prototype. The project closed when the founders moved to different countries.</p>
-<p class="links"><a href="https://github.com/Gabriellanaro/pause-take-a-break-from-fast-fashion">Prototype code</a></p>
+<p class="links"><a class="more" href="projects/pause.html" aria-label="See the project: pause. puts second-hand Copenhagen on one map">See the project</a><a href="https://github.com/Gabriellanaro/pause-take-a-break-from-fast-fashion">Prototype code</a></p>
 </div><figure class="chart"><ul class="steps"><li><strong>75+ users</strong><span>interviewed about how they find second-hand events</span></li><li><strong>10+ shops</strong><span>interviewed about reach and pricing</span></li><li><strong>One prototype</strong><span>with a feed, a map and event pages</span></li></ul></figure></article>
 </div></section>
 
@@ -177,6 +176,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 $$('[data-bars]').forEach(b=>{const d=JSON.parse(b.dataset.bars),m=Math.max(...d.map(x=>x[1]));
 b.innerHTML=d.map(([l,v,t,h])=>`<div class="r${h?' h':''}"><div><span>${l}</span><span>${t}</span></div><i style="width:${v/m*100}%"></i></div>`).join('')});
 $$('.f button').forEach(b=>b.onclick=()=>{$$('.f button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.row').forEach(r=>r.hidden=b.dataset.f!=='all'&&r.dataset.t!==b.dataset.f)});
+document.querySelectorAll('.cmp').forEach(c=>c.querySelector('input').oninput=e=>c.style.setProperty('--x',e.target.value+'%'));
 const prof={"DK1-summer":{"p":[79.2,71.5,66.7,63.6,62.6,66.7,81.7,86.7,78.6,59.9,43.4,32.4,24.9,19.6,18.0,23.0,34.3,57.4,80.9,110.2,133.2,115.1,97.4,83.4],"c":[97.6,100.7,101.3,103.8,105.4,110.9,120.7,116.2,104.1,99.2,101.5,111.1,118.3,130.2,133.8,120.5,105.4,93.1,99.1,106.6,108.2,106.6,101.5,92.8]},"DK1-winter":{"p":[59.6,56.3,54.6,51.7,51.5,54.5,63.3,81.3,91.8,89.5,83.2,79.2,75.6,74.9,79.9,87.7,95.9,105.0,100.4,91.4,79.7,72.3,68.6,62.8],"c":[98.1,102.8,105.0,108.1,110.0,105.2,106.3,108.0,110.6,109.7,109.0,108.7,108.2,110.8,111.1,112.0,117.5,117.7,113.6,111.6,106.4,102.9,97.2,95.6]},"DK2-summer":{"p":[79.0,70.8,66.4,63.4,62.5,67.8,85.0,89.9,81.2,61.7,44.8,34.5,25.9,20.1,18.8,24.9,37.2,57.9,81.4,112.7,137.7,116.8,96.8,81.0],"c":[78.2,77.9,78.5,80.9,80.9,81.4,83.2,84.1,81.3,79.6,87.1,96.1,100.9,105.4,109.0,103.8,90.4,78.4,78.1,82.1,86.3,84.7,81.9,78.1]},"DK2-winter":{"p":[57.1,54.1,52.2,50.3,50.1,52.1,62.1,82.8,95.7,92.9,86.4,81.4,77.3,76.8,80.5,89.5,99.5,111.0,103.3,91.2,78.2,69.8,64.5,57.8],"c":[61.0,65.4,66.5,67.6,68.1,65.3,64.0,65.9,65.7,66.1,63.0,61.7,63.2,64.1,65.8,66.5,68.3,69.4,66.5,66.0,63.4,62.1,58.3,59.2]}},st={s:'summer',a:'DK1'},sv=$('#day');let at=null;
 const day=()=>{const d=prof[st.a+'-'+st.s],W=sv.clientWidth,H=sv.clientHeight,L=2,R=2,gap=64,top=30,ph=(H-top-gap-26)/2,x=h=>L+14+h*(W-L-R-28)/23,lo=d.p.indexOf(Math.min(...d.p)),hi=at??lo;
 sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
@@ -189,17 +189,6 @@ const rd=new ResizeObserver(day);rd.observe(sv);
 const pick=e=>{const b=sv.getBoundingClientRect();at=Math.max(0,Math.min(23,Math.round((e.clientX-b.left-16)/(b.width-32)*23)));day()};
 sv.onpointermove=pick;sv.onpointerdown=pick;sv.onpointerleave=e=>{if(e.pointerType==='mouse'){at=null;day()}};
 $$('[data-k]').forEach(b=>b.onclick=()=>{st[b.dataset.k]=b.dataset.v;$$(`[data-k=${b.dataset.k}]`).forEach(x=>x.setAttribute('aria-pressed',x===b));at=null;day()});
-const cv=$('#map'),cx=cv.getContext('2d');let data,area='DK1';
-const draw=()=>{if(!data)return;const d=data[area],r=devicePixelRatio||1,W=cv.width=cv.clientWidth*r,H=cv.height=cv.clientHeight*r,w=W/366,h=H/24,top=area==='DK1'?260:170;
-for(let i=0;i<366;i++)for(let j=0;j<24;j++){const v=d.co2[i*24+j];if(v==null)continue;const t=Math.min(1,v/top)**.9;
-cx.fillStyle=`rgb(${18+t*225|0},${30+t*212|0},${140+t*115|0})`;cx.fillRect(Math.floor(i*w),Math.floor(j*h),Math.ceil(w)+1,Math.ceil(h)+1)}
-cx.fillStyle='#ff6a4d';d.cheap.forEach((s,i)=>{for(let k=0;k<4;k++){const q=s+k,x=i+(q>23);if(x<366)cx.fillRect(x*w,(q%24)*h,Math.max(1,w*.72),h+.5)}})};
-const ro=new ResizeObserver(draw);ro.observe(cv);
-const show=e=>{if(!data)return;const b=cv.getBoundingClientRect(),i=Math.max(0,Math.min(365,(e.clientX-b.left)/b.width*366|0)),j=Math.max(0,Math.min(23,(e.clientY-b.top)/b.height*24|0)),d=data[area],c=d.co2[i*24+j],p=d.price[i*24+j];
-$('#read').textContent=new Date(2024,0,1+i).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+`, ${String(j).padStart(2,'0')}:00: `+(c==null?'no data':`${c} g/kWh, ${p} EUR/MWh`)};
-cv.onpointermove=show;cv.onpointerdown=show;
-for(const a of['dk1','dk2'])$('#'+a).onclick=()=>{area=a.toUpperCase();$('#dk1').setAttribute('aria-pressed',a==='dk1');$('#dk2').setAttribute('aria-pressed',a==='dk2');draw()};
-fetch('energy.json').then(r=>r.json()).then(j=>{data=j;draw()}).catch(()=>{$('#read').textContent='The map data could not be loaded'});
 }
 </script>
 </body>
